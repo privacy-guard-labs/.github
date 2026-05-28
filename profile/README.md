@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/albidev/privacy-guard-core">Open source core</a>
+  <a href="https://github.com/albidev/privacy-guard-core">Open source core</a> · <a href="https://privacy-guard-labs.github.io/privacy-guard-site/">Website</a>
 </p>
 
 ---
@@ -73,6 +73,12 @@ The Italian provider adds Italy-specific categories including fiscal codes, VAT 
 - Combine model-based detection with deterministic recognizers.
 - Treat document export, local history, daemon authentication, and file handling as explicit product decisions.
 - Keep claims precise: Privacy Guard reduces sensitive data exposure before content is sent elsewhere; it does not replace a full security review.
+
+## Website
+
+The Privacy Guard landing page is live at [privacy-guard-labs.github.io/privacy-guard-site](https://privacy-guard-labs.github.io/privacy-guard-site/). Built with vanilla HTML, CSS, and JS — no framework, no bundler. It covers the product story, a live PII detection demo, redaction style comparisons, architecture overview, and download links for macOS and Windows.
+
+Source: [`privacy-guard-site`](https://github.com/privacy-guard-labs/privacy-guard-site)
 
 ## Licensing
 
