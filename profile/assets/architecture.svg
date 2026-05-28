@@ -1,0 +1,85 @@
+<svg width="1280" height="560" viewBox="0 0 1280 560" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Privacy Guard architecture flow</title>
+  <desc id="desc">Workflow from Privacy Guard product surfaces into the Rust core, OPF sidecar, deterministic recognizers, and redacted output.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1015"/>
+      <stop offset="1" stop-color="#0D141A"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#121B23"/>
+      <stop offset="1" stop-color="#0F161D"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#81DCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="shadow" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="560" rx="24" fill="url(#bg)"/>
+  <circle cx="196" cy="90" r="210" fill="#81DCC6" fill-opacity="0.05"/>
+  <circle cx="1092" cy="496" r="260" fill="#A7C9FF" fill-opacity="0.05"/>
+
+  <text x="64" y="76" fill="#EDF3F6" font-family="Avenir Next, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="0">Local redaction flow</text>
+  <text x="64" y="112" fill="#9CADB8" font-family="Avenir Next, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="0">One local engine behind desktop, command-line, and API workflows.</text>
+
+  <g filter="url(#shadow)" font-family="Avenir Next, IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <g transform="translate(64 178)">
+      <rect width="206" height="86" rx="16" fill="url(#card)" stroke="#B2C5D1" stroke-opacity="0.16"/>
+      <text x="24" y="35" fill="#EDF3F6" font-size="18" font-weight="700" letter-spacing="0">Desktop app</text>
+      <text x="24" y="62" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">React + Tauri IPC</text>
+    </g>
+    <g transform="translate(64 294)">
+      <rect width="206" height="86" rx="16" fill="url(#card)" stroke="#B2C5D1" stroke-opacity="0.16"/>
+      <text x="24" y="35" fill="#EDF3F6" font-size="18" font-weight="700" letter-spacing="0">CLI binary</text>
+      <text x="24" y="62" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">Direct or daemon route</text>
+    </g>
+    <g transform="translate(64 410)">
+      <rect width="206" height="86" rx="16" fill="url(#card)" stroke="#B2C5D1" stroke-opacity="0.16"/>
+      <text x="24" y="35" fill="#EDF3F6" font-size="18" font-weight="700" letter-spacing="0">Local HTTP API</text>
+      <text x="24" y="62" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">POST /api/v1/redact</text>
+    </g>
+
+    <g transform="translate(374 252)">
+      <rect width="216" height="126" rx="18" fill="url(#card)" stroke="#81DCC6" stroke-opacity="0.32"/>
+      <text x="24" y="39" fill="#EDF3F6" font-size="19" font-weight="700" letter-spacing="0">Tauri / Rust</text>
+      <text x="24" y="70" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">IPC handlers</text>
+      <text x="24" y="94" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">Axum daemon</text>
+    </g>
+
+    <g transform="translate(700 238)">
+      <rect width="232" height="154" rx="20" fill="#102019" stroke="#81DCC6" stroke-opacity="0.45"/>
+      <text x="26" y="42" fill="#EDF3F6" font-size="20" font-weight="700" letter-spacing="0">privacy-guard-core</text>
+      <text x="26" y="76" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">Entity normalization</text>
+      <text x="26" y="101" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">Document + batch pipeline</text>
+      <text x="26" y="126" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">Redaction policy</text>
+    </g>
+
+    <g transform="translate(1016 178)">
+      <rect width="200" height="98" rx="17" fill="url(#card)" stroke="#A7C9FF" stroke-opacity="0.34"/>
+      <text x="22" y="39" fill="#EDF3F6" font-size="18" font-weight="700" letter-spacing="0">OPF sidecar</text>
+      <text x="22" y="66" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">PyInstaller runner</text>
+    </g>
+    <g transform="translate(1016 326)">
+      <rect width="200" height="98" rx="17" fill="url(#card)" stroke="#EFCA82" stroke-opacity="0.34"/>
+      <text x="22" y="39" fill="#EDF3F6" font-size="18" font-weight="700" letter-spacing="0">Fallback layer</text>
+      <text x="22" y="66" fill="#9CADB8" font-size="14" font-weight="500" letter-spacing="0">Deterministic recognizers</text>
+    </g>
+  </g>
+
+  <g stroke="#81DCC6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M270 221C316 221 326 288 374 302"/>
+    <path d="M270 337H374"/>
+    <path d="M270 453C317 453 327 385 374 366"/>
+    <path d="M590 315H700"/>
+    <path d="M932 278C966 256 978 226 1016 222"/>
+    <path d="M932 352C966 376 978 374 1016 374"/>
+  </g>
+
+  <g font-family="Avenir Next, IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <rect x="416" y="438" width="448" height="54" rx="27" fill="#81DCC6" fill-opacity="0.12" stroke="#81DCC6" stroke-opacity="0.28"/>
+    <text x="456" y="472" fill="#C8F0E4" font-size="15" font-weight="700" letter-spacing="0">Output: redacted text, files, and batch reports</text>
+  </g>
+</svg>
